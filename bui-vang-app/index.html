@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kho Báu Đáy Biển</title>
+<meta name="claude:search" content="Game máy quay chủ đề miền viễn tây, chơi bằng xu ảo. Sáu cột 3-4-5-5-4-3 với 3600 đường thắng, hình thắng nổ và rơi mới, hệ số nhân đôi dần.">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;800&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:inherit}
+body{margin:0;background:#2e1a10;color:#fff0d4;font:500 16px "Baloo 2",sans-serif;text-align:center}
+main{max-width:420px;margin:auto;padding:12px}
+h1{font-size:28px;font-weight:800;margin:0;color:#ffb347}
+#mul{font-size:34px;font-weight:800;color:#ffd166}
+#board{display:flex;align-items:center;gap:4px;height:290px;padding:6px;background:#6b3f22;border-radius:60px/24px}
+.col{flex:1;display:flex;flex-direction:column;gap:3px}
+.c{height:52px;border-radius:12px;background:#f6e3bd;color:#3a2010;font:800 31px/52px "Baloo 2",serif}
+.c svg{width:42px;height:42px;vertical-align:middle}
+.s-J{color:#1d6f8f}.s-Q{color:#2f7d3a}.s-K{color:#b52b2b}.s-A{color:#a86b00}
+.s-W{background:#ffb347;font-size:17px}.s-F{background:#8ee0c0;font-size:17px}
+.hit{background:#ffd166;animation:pop .5s forwards}
+.new{animation:drop .4s cubic-bezier(.3,1.4,.6,1) backwards}
+@keyframes pop{60%{transform:scale(1.2)}100%{transform:scale(.7);opacity:.3}}
+@keyframes drop{from{transform:translateY(-320px);opacity:0}}
+button{font:800 18px "Baloo 2",sans-serif;border:0;border-radius:30px;background:#ff7a59;color:#2b0c04;padding:10px 20px;margin:4px;cursor:pointer}
+button:disabled{opacity:.45}
+button:focus-visible{outline:3px solid #fff}
+#go{width:100%;font-size:24px}
+#msg{min-height:26px;margin:6px}
+body{background:radial-gradient(circle at 85% 40px,#fff3c4 22px,#fff3c433 23px,transparent 60px),radial-gradient(#fff 1px,transparent 1.5px) 0 0/73px 61px,linear-gradient(#111a45,#3a1f4d 55%,#2e1a10);background-attachment:fixed;min-height:100vh}
+#board{border:3px solid #ffd166;box-shadow:0 0 24px #ffb34777}
+.c{position:relative;box-shadow:inset 0 -4px 0 #0003}
+.hit::after{content:"✦";position:absolute;inset:0;font-size:52px;color:#fff;text-shadow:0 0 12px #ffd166;animation:spark .6s forwards}
+@keyframes spark{to{transform:rotate(120deg) scale(1.6);opacity:0}}
+#win{position:fixed;inset:0;background:#000b;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;z-index:5;cursor:pointer}
+#win[hidden]{display:none}
+#win h2{font-size:42px;margin:0;color:#ffd166;text-shadow:0 4px 0 #a3360f;animation:zoom .6s}
+#win b{font-size:34px}
+@keyframes zoom{from{transform:scale(.2)}70%{transform:scale(1.2)}}
+.coin{position:absolute;top:-40px;width:26px;height:26px;border-radius:50%;background:#ffc933;border:4px solid #e09200;animation:fall 1.8s linear infinite}
+@keyframes fall{to{transform:translateY(110vh) rotateY(720deg)}}
+@media (prefers-reduced-motion:reduce){.c,.hit::after,#win h2{animation:none!important}.coin{display:none}}
+:root{--s:min(15vw,82px)}
+main{max-width:580px;padding:8px 4px}
+#board{height:calc(var(--s)*5 + 30px);overflow:hidden}
+.c{height:var(--s);line-height:var(--s);font-size:calc(var(--s)*.58)}
+.c svg{width:82%;height:82%}
+.s-W,.s-F{font-size:calc(var(--s)*.3)}
+.turbo .new{animation-duration:.15s;animation-delay:0s!important}
+.turbo .hit,.turbo .hit::after{animation-duration:.17s}
+#turbo[aria-pressed=true]{background:#ffd166}
+.c.gold{box-shadow:0 0 0 4px #ffc400 inset,0 0 10px #ffd84d;background:#fff1a8}
+.c.gold.hit{animation:flip .6s forwards}
+@keyframes flip{50%{transform:rotateY(90deg) scale(1.15)}}
+.banner{width:min(92vw,400px);padding:18px;border:5px solid #ffd166;border-radius:28px;background:linear-gradient(#1d2a63,#5a2b1c);box-shadow:0 0 40px #ffb347;animation:zoom .6s}
+.banner svg{width:74px;height:74px}
+.banner h2{font-size:34px!important;animation:none!important}
+.banner button{font-size:24px;padding:12px 40px}
+@media (prefers-reduced-motion:reduce){.banner{animation:none}}
+#win h2{text-align:center}
+.s-F{box-shadow:0 0 0 3px #0f7a5a inset,0 0 14px #8ee0c0}
+#mul{display:inline-block;background:#6b3f22;border:3px solid #ffd166;border-radius:16px;padding:0 24px}
+#buyrow{display:flex;justify-content:flex-end;margin-top:6px}
+#buyrow #buy{width:170px;margin:0;border-radius:14px;border:3px solid #fff0d4;background:#8a4b22;color:#ffd166;font-size:16px;line-height:1.2}
+#msg{background:#6b3f22;border:3px solid #ffd166;border-radius:12px;padding:6px 10px;margin:8px 0}
+#info{display:flex;gap:8px;justify-content:space-between}
+#info>div{flex:1;background:#0008;border-radius:30px;padding:6px;display:flex;align-items:center;justify-content:center;gap:6px}
+#ctrl{display:flex;align-items:center;justify-content:space-between;margin:10px 0}
+#ctrl button{width:58px;height:58px;flex:none;margin:0;padding:2px;border-radius:50%;background:#000a;color:#fff;border:2px solid #ffd166;font-size:13px;line-height:1.15}
+#ctrl #down,#ctrl #up{font-size:30px}
+#ctrl #go{width:112px;height:112px;font-size:19px;background:radial-gradient(#c98b45,#6b3f22);border:6px solid #ffd166;box-shadow:0 0 18px #ffb347}
+#ctrl #turbo[aria-pressed=true],#ctrl #auto[aria-pressed=true]{background:#ffd166;color:#3a2010}
+</style>
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Bụi Vàng"><meta name="theme-color" content="#111a45">
+</head>
+<body>
+<main>
+<h1>Thị Trấn Bụi Vàng</h1>
+<div>3600 đường · Hệ số <span id="mul">x1</span></div>
+<div id="board"></div>
+<p id="msg" aria-live="polite">Bấm Quay để bắt đầu cuộc săn vàng.</p>
+<div>Xu: <b id="xu"></b></div>
+<div><button id="down">−</button> Cược <select id="bet" aria-label="Mức cược" style="font:inherit;font-size:20px;border-radius:12px;padding:6px 10px"></select> <button id="up">+</button></div>
+<button id="go">Quay</button>
+<button id="buy"></button>
+<button id="auto" aria-pressed="false">Tự quay</button>
+<button id="turbo" aria-pressed="false">⚡ Turbo: Tắt</button>
+<button id="reset">Reset điểm</button>
+<details><summary>Luật chơi</summary><p>Cùng một hình ở 3 cột liền nhau trở lên, tính từ trái, là thắng. WILD thay cho mọi hình trừ FREE (scatter). Mỗi lần nổ, hệ số nhân đôi (tối đa x1024). Từ 3 FREE trên bàn được 10 vòng miễn phí: mỗi vòng bắt đầu ở x8 và có nhiều khung vàng hơn. WILD không tự rơi, chỉ xuất hiện từ khung vàng.<br>Thưởng tăng dần: J, Q, K, A, bình rượu 🍾, mũ cao bồi, súng lục, cao bồi 🤠. Ăn 4, 5, 6 cột được gấp 2, 3, 4 lần mức 3 cột.<br>Thắng tối đa 5000 lần tiền cược (MAX WIN): đạt mức này thì lượt quay hoặc đợt quay miễn phí kết thúc.<br>Biểu tượng khung vàng chỉ rơi ở cột 2 đến 6: khi nằm trong đường thắng, nó biến thành WILD cho lượt nổ tiếp theo.<br>Xu ảo, chỉ để giải trí.</p></details>
+</main>
+<div id="win" role="dialog" hidden></div>
+<script>
+const $=id=>document.getElementById(id), H=[3,4,5,5,4,3], BETS=[.4,.8,1.2,1.6,2,2.4,2.8,3.2,3.6,4,8,12,16,20,24,28,32,36,40,60,80,100,120,140,160,200,300,400,500,600,700,800,900,1000,3456];
+const r2=n=>Math.round(n*1e4)/1e4;
+const PAY={J:.25,Q:.35,K:.5,A:.6,B:1,H:1.25,S:1.75,C:2.5};
+const ICON={J:"J",Q:"Q",K:"K",A:"A",B:'<svg viewBox="0 0 48 48" aria-label="Bình rượu"><path fill="#b9e3e0" d="M19 4h10v12q10 4 10 14v14H9V30q0-10 10-14z"/><path fill="#c96a1b" d="M11 29h26v13H11z"/><path fill="#f6e3bd" d="M16 32h16v7H16z"/><path fill="#8a4b22" d="M18 2h12v6H18z"/></svg>',
+C:'<svg viewBox="0 0 48 48" aria-label="Cao bồi"><circle cx="24" cy="27" r="13" fill="#e8ad7c"/><path fill="#5a3018" d="M2 19q22 9 44 0-3 8-22 8T2 19zM13 21l2-15q4-4 9 0 5-4 9 0l2 15z"/><path fill="#c0392b" d="M10 31h28L24 47z"/><path stroke="#2b160a" stroke-width="3" stroke-linecap="round" d="M19 28h1M28 28h1"/></svg>',W:"WILD",F:"FREE",
+H:'<svg viewBox="0 0 48 48" aria-label="Mũ cao bồi"><path fill="#8a4b22" d="M3 30q21 14 42 0-3 12-21 12T3 30zM13 32l3-18q4-7 8-1 4-6 8 1l3 18q-11 5-22 0z"/><path stroke="#ffb347" stroke-width="4" d="M14 28q10 4 20 0" fill="none"/></svg>',
+S:'<svg viewBox="0 0 48 48" aria-label="Súng lục"><path fill="#56616b" d="M4 14h38v7H28v6h-9l-2-6H4z"/><path fill="#8a4b22" d="M30 20h9l6 18-9 3z"/><circle cx="23" cy="20" r="6" fill="#343c43"/></svg>'};
+const BAG=Object.entries({J:160,Q:150,K:140,A:130,B:110,H:100,S:90,C:70,F:3}).flatMap(([s,n])=>Array(n).fill(s));
+const FREE=BAG.slice();
+let bag=BAG,free=0,freeWin=0;
+const rnd=()=>bag[Math.floor(Math.random()*bag.length)];
+const roll=i=>{const s=rnd();return i>0&&PAY[s]&&Math.random()<(bag===FREE?.12:.06)?s+"*":s};
+const wait=ms=>new Promise(r=>setTimeout(r,turbo?ms/4:ms)), f=n=>n.toLocaleString("vi-VN");
+let xu=100,b=0,busy=false,G=H.map(n=>Array.from({length:n},rnd));
+function show(hit=new Set,fresh=new Set){
+  $("board").innerHTML=G.map((c,i)=>'<div class="col">'+c.map((s,j)=>`<div class="c s-${s[0]} ${s[1]?"gold":""} ${hit.has(i+","+j)?"hit":""} ${fresh.has(i+","+j)?"new":""}" style="animation-delay:${i*180}ms">${ICON[s[0]]}</div>`).join("")+"</div>").join("");
+}
+function ui(){
+  $("xu").textContent=f(xu);$("bet").value=b;$("bet").disabled=busy||free>0;
+  $("go").disabled=busy||(!free&&xu<BETS[b]);$("up").disabled=busy||free>0||b===BETS.length-1;$("down").disabled=busy||free>0||b===0;
+  $("go").textContent=free?"Quay miễn phí (còn "+free+")":"Quay";
+  $("reset").disabled=busy;
+  const price=r2(BETS[b]*75);$("buy").textContent="Mua 10 Free Spin: "+f(price)+" xu";$("buy").disabled=busy||free>0||xu<price;
+  if(!busy)try{localStorage.setItem("buivang2",JSON.stringify({xu,b,free,freeWin}))}catch(e){}
+}
+function find(){
+  const hit=new Set;let base=0;
+  for(const s in PAY){
+    let ways=1,len=0;const cells=[];
+    for(let i=0;i<6;i++){
+      const m=G[i].flatMap((v,j)=>v[0]===s||v==="W"?[i+","+j]:[]);
+      if(!m.length)break;
+      ways*=m.length;len++;cells.push(...m);
+    }
+    if(len>=3){base+=PAY[s]*(len-2)*ways;cells.forEach(k=>hit.add(k))}
+  }
+  return {hit,base};
+}
+$("go").onclick=async()=>{
+  const bet=BETS[b];if(busy||(!free&&xu<bet))return;
+  const isFree=free>0;busy=true;
+  if(isFree){free--;bag=FREE}else{xu=r2(xu-bet);bag=BAG;freeWin=0}
+  ui();
+  const cap=r2(bet*5000-(isFree?freeWin:0));let max=false;
+  let mul=isFree?8:1,total=0,fresh=new Set;
+  $("mul").textContent="x"+mul;$("msg").textContent="Đang quay…";
+  G=H.map((n,i)=>Array.from({length:n},(_,j)=>(fresh.add(i+","+j),roll(i))));
+  if(find().hit.size)G=H.map((n,i)=>Array.from({length:n},()=>roll(i)));
+  for(;;){
+    show(new Set,fresh);await wait(1400);
+    
+    const {hit,base}=find();if(!hit.size)break;
+    const win=r2(base*bet*mul);total=r2(total+win);
+    if(total>=cap){total=cap;max=true;$("msg").textContent="MAX WIN 5000x!";break}
+    $("mul").textContent="x"+mul;$("msg").textContent="Nổ! +"+f(win)+" xu";
+    show(hit);await wait(700);
+    fresh=new Set;
+    G=G.map((c,i)=>{const keep=c.map((s,j)=>hit.has(i+","+j)?(s[1]?"W":null):s).filter(Boolean);
+      const add=Array.from({length:c.length-keep.length},()=>roll(i));
+      add.forEach((_,j)=>fresh.add(i+","+j));return add.concat(keep)});
+    mul=Math.min(mul*2,1024);
+  }
+  if(max){free=0;await party(r2(bet*5000),5000)}else if(total>=bet*10)await party(total,total/bet);
+  xu=r2(xu+total);busy=false;
+  $("msg").textContent=total?"Tổng thắng "+f(total)+" xu":"Chưa trúng, thử lại nhé.";
+  if(isFree)freeWin=r2(freeWin+total);
+  if(max)$("msg").textContent="MAX WIN 5000x! "+$("msg").textContent;
+  if(!max&&G.flat().filter(s=>s==="F").length>=3){free+=10;$("msg").textContent+=" Được thêm 10 vòng miễn phí!";if(isFree){busy=true;await bonus();busy=false}}
+  else if(isFree&&!free){$("msg").textContent="Hết vòng miễn phí. Tổng thắng "+f(freeWin)+" xu.";busy=true;await summary(freeWin);busy=false}
+  if(!free&&xu<BETS[b])$("msg").textContent+=" Không đủ xu cho mức cược này.";
+  ui();
+  if(auto){if(free||xu>=BETS[b])setTimeout(()=>auto&&$("go").click(),700);else setAuto(false)}
+  else if(held)setTimeout(()=>held&&$("go").click(),300);
+  if(bought){if(free)setTimeout(()=>free&&$("go").click(),900);else bought=false}
+};
+let auto=false,held=false,turbo=false;
+$("turbo").onclick=()=>{turbo=!turbo;document.body.classList.toggle("turbo",turbo);$("turbo").textContent="⚡ Turbo: "+(turbo?"Bật":"Tắt");$("turbo").setAttribute("aria-pressed",turbo)};
+function setAuto(v){auto=v;$("auto").textContent=v?"Dừng tự quay":"Tự quay";$("auto").setAttribute("aria-pressed",v)}
+$("auto").onclick=()=>{setAuto(!auto);if(auto&&!busy)$("go").click()};
+function summary(t){
+  const w=$("win");
+  w.innerHTML=`<h2>TỔNG THẮNG</h2><span>Vòng quay miễn phí đã kết thúc</span><b>+${f(t)} xu</b><span>Chạm để tiếp tục</span>`;
+  for(let i=0;t&&i<40;i++){const c=document.createElement("i");c.className="coin";c.style.left=Math.random()*100+"%";c.style.animationDelay=Math.random()*1.8+"s";w.append(c)}
+  w.hidden=false;
+  return new Promise(done=>w.onclick=()=>{w.hidden=true;w.innerHTML="";w.onclick=null;done()});
+}
+function bonus(){
+  const w=$("win");
+  w.innerHTML=`<h2>+10 SPIN</h2><b>Bạn đã được cộng 10 spin</b><span>Còn ${free} vòng miễn phí</span>`;
+  w.hidden=false;
+  return new Promise(done=>{const end=()=>{clearTimeout(t);w.hidden=true;w.innerHTML="";w.onclick=null;done()};const t=setTimeout(end,3000);w.onclick=end});
+}
+function party(total,r){
+  const w=$("win"),title=r>=5000?"MAX WIN":r>40?"THẮNG CỰC LỚN":r>20?"THẮNG SIÊU LỚN":"THẮNG LỚN";
+  w.innerHTML=`<h2>${title}</h2><b>+${f(total)} xu</b><span>x${Math.floor(r)} tiền cược. Chạm để tiếp tục.</span>`;
+  for(let i=0;i<(r>40?70:r>20?45:28);i++){const c=document.createElement("i");c.className="coin";c.style.left=Math.random()*100+"%";c.style.animationDelay=Math.random()*1.8+"s";w.append(c)}
+  w.hidden=false;
+  return new Promise(done=>{const end=()=>{clearTimeout(t);w.hidden=true;w.innerHTML="";w.onclick=null;done()};const t=setTimeout(end,5000);w.onclick=end});
+}
+$("up").onclick=()=>{b++;ui()};
+$("down").onclick=()=>{b--;ui()};
+let sure=0;
+$("reset").onclick=()=>{
+  const btn=$("reset");
+  if(!sure){btn.textContent="Bấm lần nữa để xóa điểm";sure=setTimeout(()=>{sure=0;btn.textContent="Reset điểm"},3000);return}
+  clearTimeout(sure);sure=0;btn.textContent="Reset điểm";
+  setAuto(false);xu=100;b=0;free=0;freeWin=0;$("mul").textContent="x1";$("msg").textContent="Đã reset về 100 xu.";ui();
+};
+$("bet").onchange=e=>{b=+e.target.value;ui()};
+$("bet").innerHTML=BETS.map((v,i)=>`<option value="${i}">${f(v)}</option>`).join("");
+try{const s=JSON.parse(localStorage.getItem("buivang2"));if(s&&s.xu>=0){xu=s.xu;b=s.free&&BETS[s.b]?s.b:0;free=s.free||0;freeWin=s.freeWin||0}}catch(e){}
+show();ui();
+const w=$("win");
+w.innerHTML=`<div class="banner"><div>${ICON.H}${ICON.C}${ICON.S}</div><h2>THỊ TRẤN BỤI VÀNG</h2><p>3600 đường thắng<br>Khung vàng hóa WILD<br>3 FREE nhận 10 vòng miễn phí từ x8<br>Max win 5000x</p><button>Vào chơi</button><p>Xu ảo, chỉ để giải trí</p></div>`;
+w.hidden=false;
+w.onclick=e=>{if(e.target.tagName==="BUTTON"){w.hidden=true;w.innerHTML="";w.onclick=null}};
+addEventListener("keydown",e=>{if(e.code!=="Space"||!$("win").hidden)return;e.preventDefault();held=true;if(!e.repeat)$("go").click()});
+addEventListener("blur",()=>held=false);
+addEventListener("keyup",e=>{if(e.code!=="Space")return;held=false;if($("win").hidden)e.preventDefault()});
+let buying=0,bought=false;
+$("buy").onclick=async()=>{
+  const price=r2(BETS[b]*75);if(busy||free||xu<price)return;
+  if(buying!==price){buying=price;$("msg").textContent="Bấm lần nữa để mua với giá "+f(price)+" xu.";setTimeout(()=>buying=0,3000);return}
+  buying=0;setAuto(false);xu=r2(xu-price);free=10;freeWin=0;ui();busy=true;ui();
+  G=H.map(n=>Array.from({length:n},()=>{const s=BAG[Math.floor(Math.random()*BAG.length)];return s==="F"?"J":s}));
+  [0,1,2,3,4,5].sort(()=>Math.random()-.5).slice(0,3).forEach(i=>G[i][Math.floor(Math.random()*H[i])]="F");
+  const fresh=new Set;H.forEach((n,i)=>{for(let j=0;j<n;j++)fresh.add(i+","+j)});
+  $("mul").textContent="x8";$("msg").textContent="3 FREE đang rơi xuống…";show(new Set,fresh);await wait(2000);
+  const w=$("win");
+  w.innerHTML=`<h2>10 VÒNG QUAY<br>MIỄN PHÍ</h2><b>FREE • FREE • FREE</b><span>Tự động quay sau 3 giây</span>`;w.hidden=false;
+  await new Promise(done=>{const end=()=>{clearTimeout(t);w.hidden=true;w.innerHTML="";w.onclick=null;done()};const t=setTimeout(end,3000);w.onclick=end});
+  busy=false;bought=true;ui();$("go").click();
+};
+const mk=(id,...els)=>{const d=document.createElement("div");d.id=id;d.append(...els);return d};
+const ctrl=["turbo","down","go","up","auto"].map($);
+$("board").after(mk("buyrow",$("buy")),$("msg"),mk("info",$("xu").parentNode,$("bet").parentNode),mk("ctrl",...ctrl));
+</script>
+<script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{})</script>
+</body>
+</html>
