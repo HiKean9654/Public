@@ -203,6 +203,10 @@ body.fsmode #fs{margin:4px 0 8px;min-height:150px}
 .quest h2{margin:0}.quest section{display:flex;align-items:center;gap:8px;text-align:left;background:#0005;border-radius:12px;padding:5px 8px;margin:5px 0;font-size:16px}
 .quest section span{flex:1}.quest section small{display:block;color:#ffd166}
 #ask .quest section button{min-width:86px;font-size:15px;padding:7px}
+*{-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+button{touch-action:manipulation;overflow:hidden;position:relative}
+button:focus:not(:focus-visible){outline:none}
+.rip{position:absolute;width:20px;height:20px;margin:-10px;border-radius:50%;background:#fff8;pointer-events:none}
 </style>
 </head>
 <body>
@@ -521,6 +525,21 @@ $("go").onclick=async()=>{
   qsave();
 };
 const qb=document.createElement("button");qb.id="quest";qb.textContent="📋 Nhiệm vụ";qb.onclick=()=>{if(!busy)quests()};$("buyrow").prepend(qb);}
+addEventListener("pointerdown",e=>{
+  const t=e.target.closest("button,summary,.c");if(!t||t.disabled||matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+  const go=(el,k,ms)=>el.animate(k,{duration:ms,easing:"ease-out"});
+  if(t.classList.contains("c"))return go(t,[{scale:1},{scale:1.18,rotate:"6deg"},{scale:1,rotate:"0deg"}],320);
+  const id=t.id,glow="0 0 24px 10px #ffd84d";
+  if(id==="go")go(t,[{scale:1,rotate:"0deg"},{scale:.85,boxShadow:glow},{scale:1,rotate:"360deg"}],500);
+  else if(id==="up"||id==="down")go(t,[{translate:"0 0"},{translate:id==="up"?"0 -10px":"0 10px",scale:1.15},{translate:"0 0"}],280);
+  else if(id==="turbo")go(t,[{rotate:"0deg"},{rotate:"-18deg",boxShadow:glow},{rotate:"18deg"},{rotate:"0deg"}],340);
+  else if(id==="auto")go(t,[{rotate:"0deg"},{rotate:"360deg"}],450);
+  else if(id==="buy")go(t,[{scale:1},{scale:1.12,boxShadow:glow},{scale:.96},{scale:1}],420);
+  else go(t,[{scale:1},{scale:.88},{scale:1.06},{scale:1}],300);
+  const r=t.getBoundingClientRect(),o=document.createElement("i");o.className="rip";
+  o.style.left=(e.clientX-r.left)/r.width*t.offsetWidth+"px";o.style.top=(e.clientY-r.top)/r.height*t.offsetHeight+"px";
+  t.append(o);go(o,[{scale:1,opacity:1},{scale:9,opacity:0}],450).onfinish=()=>o.remove();
+});
 </script>
 </body>
 </html>
