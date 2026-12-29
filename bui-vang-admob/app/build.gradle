@@ -1,0 +1,8 @@
+plugins { id "com.android.application" }
+android {
+    namespace "com.buivang.game"
+    compileSdk 34
+    defaultConfig { applicationId "com.buivang.game"; minSdk 21; targetSdk 34; versionCode 2; versionName "1.1" }
+    buildFeatures { buildConfig true }
+}
+dependencies { implementation "com.google.android.gms:play-services-ads:23.6.0" }
